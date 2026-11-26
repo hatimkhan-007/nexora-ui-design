@@ -1,12 +1,24 @@
-# Nexora Software House Landing Page
+# Nexora — production site
 
-Welcome to **Nexora Software House Landing Page** — my first hand-coded web project built while learning **HTML** and **CSS**.
+Static HTML/CSS/JS. No build step, no dependencies, no cookies, no third-party requests.
 
-This project marks the beginning of my web development journey, where I focused on practicing the fundamentals of responsive layouts, clean design, and modern UI development. More than just a landing page, it represents my commitment to improving my front-end development skills through hands-on projects.
+## Before you deploy (2 minutes)
+Replace the placeholder domain and email everywhere:
 
-The long-term vision of **Nexora** is to explore, build, and integrate **Artificial Intelligence** technologies into modern web solutions. As I continue learning new technologies, this project will evolve with additional features, improved designs, and AI-powered functionality.
+    grep -rl "nexora.example" . | xargs sed -i 's/nexora\.example/yourdomain.com/g'
 
-Thank you for visiting my project. I hope you enjoy exploring it as much as I enjoyed building it!
-I am using only html and css to build this project for my learning.
+(Affects canonical/OG URLs, sitemap, robots.txt, JSON-LD, security.txt and the contact email.)
+Then review privacy/ and terms/ (templates, not legal advice).
 
-**— Created with passion by Uzair Khan**
+## Preview locally
+    python3 -m http.server 8000   # then open http://localhost:8000
+
+## Deploy
+- **Netlify / Cloudflare Pages**: drag-and-drop this folder. `_headers` sets security + cache headers.
+- **Vercel**: import the folder. `vercel.json` sets headers and clean URLs.
+- **Apache / cPanel**: upload the folder contents to `public_html`. `.htaccess` forces HTTPS and sets headers.
+- **GitHub Pages**: works, but it cannot set HTTP headers (the CSP `<meta>` in each page still applies). 404 page assumes the site is at the domain root.
+- **Nginx**: see `nginx.conf.example`.
+
+## After deploy
+Submit `https://yourdomain.com/sitemap.xml` in Google Search Console, then test at securityheaders.com and PageSpeed Insights.
