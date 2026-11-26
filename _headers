@@ -1,4 +1,3 @@
-
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
@@ -8,11 +7,13 @@
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-/fonts/*
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-/images/*
+/assets/images/*
   Cache-Control: public, max-age=31536000, immutable
-/css/*
+/assets/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/css/*
   Cache-Control: public, max-age=604800
-/js/*
+/assets/js/*
   Cache-Control: public, max-age=604800
