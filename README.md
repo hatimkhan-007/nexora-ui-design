@@ -18,7 +18,15 @@ Then review privacy/ and terms/ (templates, not legal advice).
 - **Vercel**: import the folder. `vercel.json` sets headers and clean URLs.
 - **Apache / cPanel**: upload the folder contents to `public_html`. `.htaccess` forces HTTPS and sets headers.
 - **GitHub Pages**: works, but it cannot set HTTP headers (the CSP `<meta>` in each page still applies). 404 page assumes the site is at the domain root.
-- **Nginx**: see `nginx.conf.example`.
+- **Nginx**: see `deploy/nginx.conf.example`.
 
 ## After deploy
 Submit `https://yourdomain.com/sitemap.xml` in Google Search Console, then test at securityheaders.com and PageSpeed Insights.
+
+## Structure
+    index.html, 404.html          pages (privacy/ and terms/ are folders)
+    assets/css, js, fonts, images, icons
+    robots.txt, sitemap.xml, site.webmanifest, favicon.ico   (must stay at the root)
+    _headers, vercel.json, .htaccess                          (host config, root)
+    deploy/nginx.conf.example     Nginx config (not served)
+    .well-known/security.txt
